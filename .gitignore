@@ -3,3 +3,7 @@ bin/
 token.txt
 .vs/
 .github/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+linux/.venv/

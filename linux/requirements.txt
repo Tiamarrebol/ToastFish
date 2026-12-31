@@ -1,0 +1,3 @@
+# PyGObject / GTK3 / AppIndicator come from apt, not pip.
+# See linux/README.md for the Ubuntu 22.04.5 package list.
+openpyxl>=3.0.10
