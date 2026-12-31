@@ -1,0 +1,31 @@
+name: Linux
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - "linux/**"
+      - "Resources/inami.db"
+      - "Resources/自定义模板.xlsx"
+      - ".github/workflows/linux.yml"
+  pull_request:
+    branches: [ main ]
+    paths:
+      - "linux/**"
+      - "Resources/inami.db"
+      - "Resources/自定义模板.xlsx"
+      - ".github/workflows/linux.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install apt packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3 python3-gi python3-openpyxl
+      - name: Unit tests
+        run: PYTHONPATH=linux python3 -m unittest discover -s linux/tests -v
+      - name: Headless self-test
+        run: PYTHONPATH=linux python3 -m toastfish --self-test

@@ -49,7 +49,23 @@
 ![设置词数](https://github.com/Uahh/ToastFish/blob/main/Resources/Gif/导入自定义单词.gif)  
 
 ### 操作系统要求
-Windows 10 及以上
+Windows 10 及以上（WPF 版）
+
+Linux：Ubuntu 22.04.5 LTS 64-bit 有原生 GTK3 版，见下方 **Linux（Ubuntu 22.04.5）**。
+
+### Linux（Ubuntu 22.04.5）
+
+原生托盘程序（Python 3 + GTK3），不是 Wine，也不模拟 Windows 通知栏。背单词和四选一测验在一个常置顶的小窗口里完成。
+
+```bash
+sudo apt-get install -y python3 python3-gi python3-gi-cairo python3-openpyxl \
+  gir1.2-gtk-3.0 gir1.2-ayatanaappindicator3-0.1 gir1.2-keybinder-3.0
+./linux/run.sh
+```
+
+详细说明、Wayland 全局快捷键限制、以及相对 Windows 裁掉的功能（英语 TTS、五十音 MP3、开机启动）见 [linux/README.md](linux/README.md)。
+
+Windows 的 WPF / .NET 4.7.2 程序仍在本仓库中，互不影响。
 ### Q&A
 Q: 每次通知停留时间太短了，如何设置停留时间？  
 A: 可以在系统设置 -> 轻松使用 -> 显示 -> 通知显示的时间 里设置停留时间  
